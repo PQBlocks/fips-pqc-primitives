@@ -17,4 +17,4 @@ keywords:
   - slh-dsa
   - liboqs
   - cryptography
-abstract: "Production-ready integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes)."
+abstract: "Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes)."

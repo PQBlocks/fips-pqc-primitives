@@ -1,6 +1,6 @@
 # pqblocks-primitives
 
-> Production-ready integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes).
+> Integrated post-quantum cryptographic primitives (ML-KEM, ML-DSA, SLH-DSA, and hybrid schemes).
 
 [![CI](https://github.com/PQBlocks/fips-pqc-primitives/actions/workflows/ci.yml/badge.svg)](https://github.com/PQBlocks/fips-pqc-primitives/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
