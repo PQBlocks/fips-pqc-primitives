@@ -109,6 +109,53 @@ assert encap.shared_secret == shared_secret
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+    API["pqblocks_primitives (__init__.py)"] --> Guards["Input & Size Guards (_check_level, _check_size, _check_kdf)"]
+    Guards -->|"Invalid parameter / length"| Errors["PQCError (InvalidParameterError, SizeMismatchError)"]
+
+    API --> KEM["ML-KEM (kem_keygen, kem_encaps, kem_decaps: 512 / 768 / 1024)"]
+    API --> DSA["ML-DSA (dsa_keygen, dsa_sign, dsa_verify: 44 / 65 / 87)"]
+    API --> SLH["SLH-DSA (slhdsa_keygen, slhdsa_sign, slhdsa_verify)"]
+    API --> Hybrid["Hybrid KEM (hybrid_encaps, hybrid_decaps -> HybridEncapsulation)"]
+
+    KEM --> OQS["_get_backend() -> oqs (liboqs-python)"]
+    DSA --> OQS
+    SLH --> OQS
+    Hybrid -->|"ML-KEM part"| OQS
+    Hybrid -->|"X25519 + _hybrid_kdf (HKDF-SHA256 / SHA384)"| Crypto["pyca/cryptography"]
+```
+
+```mermaid
+sequenceDiagram
+    participant App as "Application"
+    participant Prim as "pqblocks_primitives (__init__.py)"
+    participant OQS as "oqs (liboqs-python)"
+    participant Crypto as "cryptography (X25519 + HKDF)"
+
+    App->>Prim: "hybrid_encaps(hybrid_pk, kem_level='768', kdf='HKDF-SHA256')"
+    Prim->>Prim: "_check_level('768'), _check_kdf(kdf), _check_size(hybrid_pk, 1216)"
+    alt "Size or parameter mismatch"
+        Prim-->>App: "Raise SizeMismatchError / InvalidParameterError"
+    else "Inputs valid"
+        Prim->>OQS: "KeyEncapsulation('ML-KEM-768').encap_secret(kem_pk)"
+        OQS-->>Prim: "(kem_ct [1088B], kem_ss [32B])"
+        Prim->>Crypto: "_x25519_pair() + _x25519_exchange(eph_sk, x25519_pk)"
+        Crypto-->>Prim: "x25519_ss (32B)"
+        Prim->>Crypto: "_hybrid_kdf(kem_ss || x25519_ss, 'HKDF-SHA256', 32)"
+        Prim-->>App: "HybridEncapsulation(kem_ct, x25519_eph_pk, shared_secret)"
+    end
+
+    App->>Prim: "hybrid_decaps(hybrid_sk, wire_ct, '768', kdf='HKDF-SHA256')"
+    Prim->>OQS: "KeyEncapsulation('ML-KEM-768').decap_secret(kem_ct)"
+    Prim->>Crypto: "_x25519_exchange(x25519_sk, x25519_eph_pk) + _hybrid_kdf()"
+    Prim-->>App: "32B shared_secret"
+```
+
+---
+
 ## Features
 
 - **Standard Post-Quantum Primitives**: Complete support for NIST standardized lattice-based and hash-based algorithms.
