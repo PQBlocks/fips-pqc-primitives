@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![PyPI version](https://img.shields.io/pypi/v/pqblocks-primitives.svg)](https://pypi.org/project/pqblocks-primitives/)
-[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/primitives/)
+[![Docs](https://img.shields.io/badge/docs-docs.pqblocks.org-059669.svg)](https://docs.pqblocks.org/packages/primitives/)
 
 ---
 
@@ -34,7 +34,7 @@ Built on top of `liboqs` and `cryptography`, `pqblocks-primitives` exposes a cle
 pip install pqblocks-primitives
 ```
 
-Package & documentation: [PyPI (`pqblocks-primitives`)](https://pypi.org/project/pqblocks-primitives/) · [PQBlocks Docs](https://pqblocks.github.io/packages/primitives/)
+Package & documentation: [PyPI (`pqblocks-primitives`)](https://pypi.org/project/pqblocks-primitives/) · [PQBlocks Docs](https://docs.pqblocks.org/packages/primitives/)
 
 ### Dependencies & Environment
 
